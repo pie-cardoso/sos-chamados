@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu perfil — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside id="menu-lateral" class="menu"></aside>
+
+  <main id="conteudo" class="conteudo" tabindex="-1">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Meu perfil</h1>
+        <p class="subtitulo">Mantenha seus dados atualizados e sua conta segura.</p>
+      </div>
+    </header>
+
+    <div class="grade-perfil">
+      <section class="cartao" aria-labelledby="titulo-dados">
+        <h2 id="titulo-dados">Informações pessoais</h2>
+        <div id="alerta-dados"></div>
+        <form id="form-dados" novalidate>
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" maxlength="60" autocomplete="name" aria-describedby="erro-nome">
+            <p class="campo__erro" id="erro-nome"></p>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erro-email">
+            <p class="campo__erro" id="erro-email"></p>
+          </div>
+          <dl class="info-fixa">
+            <div><dt>Setor</dt><dd id="info-setor"></dd></div>
+            <div><dt>Perfil</dt><dd id="info-perfil"></dd></div>
+          </dl>
+          <div class="acoes-formulario">
+            <button type="submit" id="botao-salvar-dados" class="botao botao--primario">Salvar alterações</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-senha">
+        <h2 id="titulo-senha">Alterar senha</h2>
+        <div id="alerta-senha"></div>
+        <form id="form-senha" novalidate>
+          <div class="campo">
+            <label for="senha-atual">Senha atual</label>
+            <input type="password" id="senha-atual" name="senhaAtual" autocomplete="current-password" aria-describedby="erro-senhaAtual">
+            <p class="campo__erro" id="erro-senhaAtual"></p>
+          </div>
+          <div class="campos-duplos">
+            <div class="campo">
+              <label for="nova-senha">Nova senha</label>
+              <input type="password" id="nova-senha" name="novaSenha" autocomplete="new-password"
+                     placeholder="Mínimo de 8 caracteres" aria-describedby="erro-novaSenha">
+              <p class="campo__erro" id="erro-novaSenha"></p>
+            </div>
+            <div class="campo">
+              <label for="confirmar-senha">Confirmar nova senha</label>
+              <input type="password" id="confirmar-senha" name="confirmar" autocomplete="new-password"
+                     placeholder="Repita a nova senha" aria-describedby="erro-confirmar">
+              <p class="campo__erro" id="erro-confirmar"></p>
+            </div>
+          </div>
+          <div class="acoes-formulario">
+            <button type="submit" id="botao-salvar-senha" class="botao botao--primario">Atualizar senha</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/scripts/perfil.js"></script>
+</body>
+</html>

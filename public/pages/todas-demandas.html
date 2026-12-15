@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todas as demandas — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside id="menu-lateral" class="menu"></aside>
+
+  <main id="conteudo" class="conteudo" tabindex="-1">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Todas as demandas</h1>
+        <p class="subtitulo">Organize, priorize e acompanhe os atendimentos.</p>
+      </div>
+      <button type="button" id="botao-atualizar" class="botao botao--secundario">Atualizar lista</button>
+    </header>
+
+    <form id="form-filtros" class="cartao barra-filtros" role="search">
+      <div class="filtro filtro--largo">
+        <label for="busca">Buscar</label>
+        <input type="search" id="busca" autocomplete="off" placeholder="Título, número ou solicitante…">
+      </div>
+          <div class="filtro">
+            <label for="filtro-status">Status</label>
+            <select id="filtro-status"></select>
+          </div>
+          <div class="filtro">
+            <label for="filtro-prioridade">Prioridade</label>
+            <select id="filtro-prioridade"></select>
+          </div>
+          <div class="filtro">
+            <label for="filtro-categoria">Categoria</label>
+            <select id="filtro-categoria"></select>
+          </div>
+          <div class="filtro">
+            <label for="filtro-laboratorio">Local</label>
+            <select id="filtro-laboratorio"></select>
+          </div>
+          <div class="filtro">
+            <label for="filtro-periodo">Período</label>
+            <select id="filtro-periodo"></select>
+          </div>
+      <div class="filtro">
+        <button type="button" id="botao-limpar" class="botao botao--secundario" disabled>Limpar filtros</button>
+      </div>
+    </form>
+
+    <section class="cartao" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Todas as solicitações</h2>
+      <p class="ajuda" id="contagem" aria-live="polite"></p>
+      <div id="area-estado"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/todas-demandas.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Histórico de atendimentos — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside id="menu-lateral" class="menu"></aside>
+
+  <main id="conteudo" class="conteudo" tabindex="-1">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Histórico de atendimentos</h1>
+        <p class="subtitulo">Soluções registradas e conhecimento compartilhado.</p>
+      </div>
+      <button type="button" id="botao-atualizar" class="botao botao--secundario">Atualizar lista</button>
+    </header>
+
+    <form id="form-filtros" class="cartao barra-filtros barra-filtros--compacta" role="search">
+      <div class="filtro filtro--largo">
+        <label for="busca">Buscar</label>
+        <input type="search" id="busca" autocomplete="off" placeholder="Demanda, número, responsável ou solução…">
+      </div>
+      <div class="filtro">
+        <label for="filtro-mes">Mês de conclusão</label>
+        <select id="filtro-mes"></select>
+      </div>
+      <div class="filtro">
+        <button type="button" id="botao-limpar" class="botao botao--secundario" disabled>Limpar</button>
+      </div>
+      <div class="filtro">
+        <button type="button" id="botao-exportar" class="botao botao--primario" disabled aria-describedby="ajuda-exportar">Exportar CSV</button>
+      </div>
+    </form>
+
+    <section class="cartao" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Demandas concluídas</h2>
+      <p class="ajuda" id="contagem" aria-live="polite"></p>
+      <p class="ajuda" id="ajuda-exportar">A exportação inclui todas as demandas do filtro atual, não só a página visível.</p>
+      <p class="ajuda ajuda--destaque" id="aviso-exportacao" role="status"></p>
+      <div id="area-estado"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/historico.js"></script>
+</body>
+</html>

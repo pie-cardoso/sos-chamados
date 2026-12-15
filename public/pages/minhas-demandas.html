@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minhas demandas — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside id="menu-lateral" class="menu"></aside>
+
+  <main id="conteudo" class="conteudo" tabindex="-1">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Minhas demandas</h1>
+        <p class="subtitulo">Acompanhe cada solicitação, do início à solução.</p>
+      </div>
+      <div class="grupo-botoes">
+        <button type="button" id="botao-atualizar" class="botao botao--secundario">Atualizar lista</button>
+        <a class="botao botao--primario" href="/pages/nova-demanda.html">+ Nova demanda</a>
+      </div>
+    </header>
+
+    <form id="form-filtros" class="cartao barra-filtros" role="search">
+      <div class="filtro filtro--largo">
+        <label for="busca">Buscar</label>
+        <input type="search" id="busca" autocomplete="off" placeholder="Título, computador, descrição ou número…">
+      </div>
+          <div class="filtro">
+            <label for="filtro-status">Status</label>
+            <select id="filtro-status"></select>
+          </div>
+      <div class="filtro filtro--checkbox">
+        <input type="checkbox" id="so-meus">
+        <label for="so-meus">Só os meus chamados</label>
+      </div>
+      <div class="filtro">
+        <button type="button" id="botao-limpar" class="botao botao--secundario" disabled>Limpar</button>
+      </div>
+    </form>
+
+    <section class="cartao" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Todas as solicitações</h2>
+      <p class="ajuda" id="contagem" aria-live="polite"></p>
+      <div id="area-estado"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/minhas-demandas.js"></script>
+</body>
+</html>

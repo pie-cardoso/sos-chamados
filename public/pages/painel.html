@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de demandas — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside id="menu-lateral" class="menu"></aside>
+
+  <main id="conteudo" class="conteudo" tabindex="-1">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1 id="saudacao">Painel de demandas</h1>
+        <p class="subtitulo">Veja o que precisa da sua atenção.</p>
+      </div>
+      <button type="button" id="botao-atualizar" class="botao botao--secundario">Atualizar painel</button>
+    </header>
+
+    <div id="area-estado"></div>
+
+    <div id="painel" hidden>
+      <section class="indicadores indicadores--4" aria-label="Resumo">
+        <div class="indicador">
+          <p class="indicador__rotulo">Total de demandas</p>
+          <p class="indicador__valor" id="total">—</p>
+        </div>
+        <div class="indicador">
+          <p class="indicador__rotulo">Alta prioridade</p>
+          <p class="indicador__valor indicador__valor--alta" id="alta">—</p>
+          <p class="indicador__nota">Precisam de atenção</p>
+        </div>
+        <div class="indicador">
+          <p class="indicador__rotulo">Pendentes</p>
+          <p class="indicador__valor indicador__valor--andamento" id="pendentes">—</p>
+          <p class="indicador__nota">Aguardando atendimento</p>
+        </div>
+        <div class="indicador">
+          <p class="indicador__rotulo">Concluídas</p>
+          <p class="indicador__valor indicador__valor--concluida" id="concluidas">—</p>
+          <p class="indicador__nota" id="pct-concluidas"></p>
+        </div>
+      </section>
+
+      <div class="grade-painel">
+        <section class="cartao" aria-labelledby="titulo-urgencias">
+          <h2 id="titulo-urgencias">Atenção às urgências</h2>
+          <p class="ajuda">Demandas de alta prioridade ainda não concluídas, as mais antigas primeiro.</p>
+          <div id="area-urgencias"></div>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-status">
+          <h2 id="titulo-status">Demandas por status</h2>
+          <div id="area-rosca" class="area-rosca"></div>
+        </section>
+      </div>
+
+      <section class="cartao" aria-labelledby="titulo-recentes">
+        <div class="cartao__topo">
+          <div>
+            <h2 id="titulo-recentes">Demandas recentes</h2>
+            <p class="ajuda">Acompanhe as últimas solicitações recebidas.</p>
+          </div>
+          <a href="/pages/todas-demandas.html">Ver todas</a>
+        </div>
+        <div id="area-recentes"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/scripts/painel.js"></script>
+</body>
+</html>

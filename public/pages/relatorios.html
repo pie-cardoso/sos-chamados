@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatórios — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside id="menu-lateral" class="menu"></aside>
+
+  <main id="conteudo" class="conteudo" tabindex="-1">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Relatórios</h1>
+        <p class="subtitulo">Acompanhe o volume e o tempo de atendimento das demandas.</p>
+      </div>
+      <button type="button" id="botao-atualizar" class="botao botao--secundario">Atualizar relatórios</button>
+    </header>
+
+    <div id="area-estado"></div>
+
+    <div id="relatorios" hidden>
+      <div class="grade-relatorios">
+        <section class="cartao" aria-labelledby="titulo-mes">
+          <h2 id="titulo-mes">Demandas por mês</h2>
+          <p class="ajuda">Últimos 6 meses, pela data de abertura.</p>
+          <div id="grafico-mes"></div>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-categoria">
+          <h2 id="titulo-categoria">Demandas por categoria</h2>
+          <p class="ajuda">Todas as demandas registradas.</p>
+          <div id="grafico-categoria"></div>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-local">
+          <h2 id="titulo-local">Demandas por local</h2>
+          <p class="ajuda">Todas as demandas registradas.</p>
+          <div id="grafico-local"></div>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-tempo-medio">
+          <h2 id="titulo-tempo-medio">Tempo médio de atendimento</h2>
+          <p class="ajuda">Da abertura até a conclusão da demanda.</p>
+          <p class="indicador__valor" id="tempo-medio">—</p>
+          <p class="ajuda" id="tempo-nota"></p>
+          <h3 class="subtitulo-grafico">Por categoria</h3>
+          <div id="grafico-tempo"></div>
+        </section>
+      </div>
+      <p class="ajuda">Os números refletem os chamados guardados no servidor desde que ele foi iniciado.</p>
+    </div>
+  </main>
+
+  <script type="module" src="/scripts/relatorios.js"></script>
+</body>
+</html>

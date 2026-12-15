@@ -1,0 +1,54 @@
+/* LOGIN: painel azul à esquerda e formulário à direita (no celular, empilhados). */
+
+.pagina-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  min-height: 100vh;
+}
+
+.login__marca {
+  background: var(--cor-menu);
+  color: #fff;
+  padding: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.marca { display: flex; align-items: center; gap: 0.65rem; }
+.marca__icone { color: #7fb0ff; flex-shrink: 0; }
+.marca__nome { font-weight: 700; font-size: 1.0625rem; }
+.login__slogan { margin-top: auto; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.2; font-weight: 700; max-width: 20ch; }
+
+.login__passos { background: #1f3a68; border-radius: 12px; padding: 1.5rem; }
+.login__passos h2 { font-size: 1.125rem; margin-bottom: 1rem; }
+.login__passos ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: passo; }
+.login__passos li { display: grid; justify-items: center; gap: 0.5rem; text-align: center; font-size: 0.875rem; counter-increment: passo; }
+.login__passos li::before {
+  content: counter(passo);
+  display: grid; place-items: center;
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  font-weight: 700;
+}
+
+.login__principal { display: grid; place-items: center; padding: 2rem 1.25rem; background: #f7f9fc; }
+.login__principal:focus { outline: none; }
+.login__caixa { width: 100%; max-width: 26rem; }
+.login__caixa .subtitulo { margin-bottom: 1.25rem; }
+
+/* Escolha de perfil (botões de rádio estilizados) */
+.seletor-perfil { border: 0; padding: 0; margin: 0; }
+.seletor-perfil legend { font-weight: 600; font-size: 0.9375rem; padding: 0; margin-bottom: 0.35rem; }
+.seletor-perfil__opcoes { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #e5ecf6; border-radius: 10px; padding: 0.25rem; }
+.seletor-perfil input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.seletor-perfil label { text-align: center; padding: 0.6rem 0.5rem; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--cor-texto-suave); }
+.seletor-perfil input:checked + label { background: #fff; color: var(--cor-primaria-escura); box-shadow: 0 1px 3px rgba(15, 28, 51, 0.18); }
+.seletor-perfil input:focus-visible + label { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .pagina-login { grid-template-columns: 1fr; }
+  .login__marca { padding: 1.25rem 1.5rem; gap: 0.75rem; }
+  .login__slogan { margin: 0; font-size: 1.125rem; max-width: none; }
+  .login__passos { display: none; }
+}

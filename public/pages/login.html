@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+  <link rel="stylesheet" href="/styles/login.css">
+</head>
+<body class="pagina-login">
+  <a class="pular-conteudo" href="#conteudo">Ir para o formulário de login</a>
+
+  <header class="login__marca">
+    <div class="marca">
+      <svg class="marca__icone" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="4"/>
+        <circle cx="16" cy="16" r="4" fill="currentColor"/>
+      </svg>
+      <span class="marca__nome">SOS Chamados</span>
+    </div>
+    <p class="login__slogan">Registre problemas e ajude a construir um ambiente que funciona melhor.</p>
+    <div class="login__passos">
+      <h2>Fique por dentro de tudo.</h2>
+      <ol>
+        <li>Registre sua demanda</li>
+        <li>Acompanhe o atendimento</li>
+        <li>Receba a solução</li>
+      </ol>
+    </div>
+  </header>
+
+  <main id="conteudo" class="login__principal" tabindex="-1">
+    <div class="login__caixa">
+      <h1>Bem-vindo de volta</h1>
+      <p class="subtitulo">Entre para acessar suas demandas.</p>
+
+      <div id="area-alerta"></div>
+
+      <form id="form-login" novalidate>
+        <fieldset class="seletor-perfil">
+          <legend>Como deseja acessar?</legend>
+          <div class="seletor-perfil__opcoes">
+            <input type="radio" id="perfil-funcionario" name="perfil" value="funcionario" checked>
+            <label for="perfil-funcionario">Funcionário</label>
+            <input type="radio" id="perfil-tecnico" name="perfil" value="tecnico">
+            <label for="perfil-tecnico">Técnico</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="username" placeholder="seu.nome@sos.local" aria-describedby="erro-email">
+          <p class="campo__erro" id="erro-email"></p>
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" aria-describedby="erro-senha">
+          <p class="campo__erro" id="erro-senha"></p>
+        </div>
+
+        <div class="acoes-formulario">
+          <button type="submit" id="botao-entrar" class="botao botao--primario botao--cheio">Entrar na plataforma</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="/scripts/login.js"></script>
+</body>
+</html>

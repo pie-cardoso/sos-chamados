@@ -1,0 +1,120 @@
+/* LAYOUT: menu lateral + área de conteúdo.
+   Computador/tablet largo: menu à esquerda. Telas estreitas: menu no topo. */
+
+body {
+  display: grid;
+  grid-template-columns: 15.5rem 1fr;
+  min-height: 100vh;
+}
+
+.menu {
+  background: var(--cor-menu);
+  color: #fff;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.marca { display: flex; align-items: center; gap: 0.65rem; padding: 0 0.5rem 1.5rem; }
+.marca__icone { color: #7fb0ff; flex-shrink: 0; }
+.marca__nome { font-weight: 700; font-size: 1.0625rem; }
+
+.menu__lista { list-style: none; padding: 0; display: grid; gap: 0.25rem; }
+
+.menu__link {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  color: #e3ebf8;
+  text-decoration: none;
+  font-weight: 500;
+}
+.menu__link:hover { background: var(--cor-menu-hover); color: #fff; }
+.menu__link[aria-current="page"] { background: var(--cor-primaria); color: #fff; font-weight: 600; }
+.menu :focus-visible { outline-color: #fff; }
+
+/* Rodapé do menu: quem está logado e botão Sair */
+.menu__rodape { margin-top: auto; padding: 1rem 0.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.menu__nome { font-weight: 600; overflow-wrap: anywhere; }
+.menu__perfil { font-size: 0.875rem; color: #c5d3ea; margin-bottom: 0.75rem; }
+.menu__sair {
+  width: 100%;
+  min-height: 2.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.menu__sair:hover { background: var(--cor-menu-hover); }
+
+.conteudo { padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem; min-width: 0; }
+.conteudo:focus { outline: none; }
+
+.cabecalho-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.subtitulo { color: var(--cor-texto-suave); margin-top: 0.25rem; max-width: 60ch; }
+
+.grupo-botoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.grade-formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.25rem;
+  align-items: start;
+  max-width: 62rem;
+}
+
+/* Tablet e celular: menu vira faixa no topo */
+@media (max-width: 860px) {
+  body { grid-template-columns: 1fr; }
+  .menu {
+    position: static;
+    height: auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+  .marca { padding: 0; }
+  .menu__lista { display: flex; flex-wrap: wrap; }
+  .grade-formulario { grid-template-columns: 1fr; }
+  .menu__rodape {
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    flex-wrap: wrap;
+  }
+  .menu__perfil { margin: 0; }
+  .menu__sair { width: auto; padding: 0 1rem; }
+}
+
+/* Grades das telas de detalhes, painel e perfil */
+.pilha { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
+.grade-detalhes { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.25rem; align-items: start; max-width: 72rem; }
+.grade-painel { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; align-items: stretch; }
+.grade-perfil { display: grid; gap: 1.25rem; max-width: 46rem; }
+.grade-relatorios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; align-items: start; }
+
+/* Telas estreitas: as grades de duas colunas viram uma só.
+   (Fica depois das definições acima para prevalecer sobre elas.) */
+@media (max-width: 860px) {
+  .grade-detalhes, .grade-painel, .grade-relatorios { grid-template-columns: minmax(0, 1fr); }
+}

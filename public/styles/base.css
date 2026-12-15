@@ -1,0 +1,73 @@
+/* BASE: cores, tipografia, foco visível e utilitários.
+   Fontes do sistema: funcionam sem internet (rede local do laboratório). */
+
+:root {
+  --cor-menu: #14284b;
+  --cor-menu-hover: #1f3a68;
+  --cor-primaria: #2563eb;
+  --cor-primaria-escura: #1d4ed8;
+  --cor-fundo: #f4f7fb;
+  --cor-superficie: #ffffff;
+  --cor-texto: #0f1c33;
+  --cor-texto-suave: #4a5b75;
+  --cor-borda: #d9e1ec;
+  --cor-destaque-fundo: #eaf1ff;
+  --cor-erro: #b42318;
+  --cor-erro-fundo: #fef3f2;
+  --cor-sucesso: #05603a;
+  --cor-sucesso-fundo: #ecfdf3;
+  --raio: 10px;
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; }
+h2 { font-size: 1.0625rem; line-height: 1.3; font-weight: 650; }
+
+a { color: var(--cor-primaria-escura); }
+
+/* Indicador de foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Texto só para leitores de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Ir para o conteúdo": aparece quando recebe foco pelo teclado */
+.pular-conteudo {
+  position: absolute;
+  left: 0.75rem; top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  font-weight: 600;
+}
+.pular-conteudo:focus { top: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

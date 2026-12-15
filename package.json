@@ -1,0 +1,12 @@
+{
+  "name": "sos-chamados",
+  "version": "1.0.0",
+  "description": "SOS Chamados - registro e consulta de chamados dos laboratórios (rede local)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside id="menu-lateral" class="menu"></aside>
+
+  <main id="conteudo" class="conteudo" tabindex="-1">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1 id="saudacao">Início</h1>
+        <p class="subtitulo">Veja o que foi registrado nos laboratórios e acompanhe o atendimento.</p>
+      </div>
+      <a class="botao botao--primario" href="/pages/nova-demanda.html">+ Nova demanda</a>
+    </header>
+
+    <section class="indicadores" aria-label="Resumo">
+      <div class="indicador">
+        <p class="indicador__valor" id="total" aria-live="polite">—</p>
+        <p class="indicador__rotulo">Total de demandas</p>
+      </div>
+      <div class="indicador">
+        <p class="indicador__valor indicador__valor--andamento" id="andamento" aria-live="polite">—</p>
+        <p class="indicador__rotulo">Em andamento</p>
+      </div>
+      <div class="indicador">
+        <p class="indicador__valor indicador__valor--concluida" id="concluidas" aria-live="polite">—</p>
+        <p class="indicador__rotulo">Concluídas</p>
+      </div>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-recentes">
+      <div class="cartao__topo">
+        <div>
+          <h2 id="titulo-recentes">Solicitações recentes</h2>
+          <p class="ajuda">Os últimos chamados registrados.</p>
+        </div>
+        <a href="/pages/minhas-demandas.html">Ver todas</a>
+      </div>
+      <div id="area-estado"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/scripts/inicio.js"></script>
+</body>
+</html>

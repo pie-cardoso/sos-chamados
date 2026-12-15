@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova demanda — SOS Chamados</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/layout.css">
+  <link rel="stylesheet" href="/styles/componentes.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside id="menu-lateral" class="menu"></aside>
+
+  <main id="conteudo" class="conteudo" tabindex="-1">
+    <header class="cabecalho-pagina">
+      <div>
+        <h1>Nova demanda</h1>
+        <p class="subtitulo">Conte o que aconteceu. Todos os usuários da rede verão o chamado.</p>
+      </div>
+      <a class="botao botao--secundario" href="/pages/minhas-demandas.html">Cancelar</a>
+    </header>
+
+    <div class="grade-formulario">
+      <section class="cartao" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Informações da solicitação</h2>
+        <p class="ajuda">Os campos com <span aria-hidden="true">*</span><span class="so-leitor">asterisco</span> são obrigatórios.</p>
+
+        <div id="area-alerta"></div>
+
+        <form id="form-chamado" novalidate>
+          <div class="campo">
+            <label for="titulo">Título da demanda <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" id="titulo" name="titulo" required maxlength="80"
+                   placeholder="Ex.: Projetor não liga" autocomplete="off" aria-describedby="erro-titulo">
+            <p class="campo__erro" id="erro-titulo"></p>
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Categoria <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <select id="categoria" name="categoria" required aria-describedby="erro-categoria">
+              <option value="">Selecione uma categoria</option>
+            </select>
+            <p class="campo__erro" id="erro-categoria"></p>
+          </div>
+
+          <div class="campo">
+            <label for="descricao">Descrição do problema <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <textarea id="descricao" name="descricao" required rows="5" maxlength="500"
+                      placeholder="Descreva o problema, quando começou e como ele afeta o uso."
+                      aria-describedby="erro-descricao"></textarea>
+            <p class="campo__erro" id="erro-descricao"></p>
+          </div>
+
+          <div class="campos-duplos">
+            <div class="campo">
+              <label for="laboratorio">Laboratório <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <select id="laboratorio" name="laboratorio" required aria-describedby="erro-laboratorio">
+                <option value="">Selecione o laboratório</option>
+              </select>
+              <p class="campo__erro" id="erro-laboratorio"></p>
+            </div>
+
+            <div class="campo">
+              <label for="computador">Identificação do computador <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <input type="text" id="computador" name="computador" required maxlength="30"
+                     placeholder="Ex.: PC-07 ou patrimônio" autocomplete="off" aria-describedby="erro-computador">
+              <p class="campo__erro" id="erro-computador"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <p class="campo__titulo" id="titulo-fotos">Fotografias <span class="ajuda-inline">(opcional)</span></p>
+            <div class="zona-anexo" id="zona-anexo">
+              <input type="file" id="fotos" accept="image/jpeg,image/png" multiple aria-describedby="ajuda-fotos estado-fotos erro-fotos">
+              <label for="fotos" class="zona-anexo__rotulo">
+                <strong>Clique para anexar</strong> ou arraste as fotografias
+                <span>JPG ou PNG · até 5 arquivos de 10 MB</span>
+              </label>
+            </div>
+            <p class="ajuda" id="ajuda-fotos">As imagens são reduzidas automaticamente antes do envio.</p>
+            <p class="ajuda" id="estado-fotos" role="status"></p>
+            <p class="campo__erro" id="erro-fotos"></p>
+            <ul class="lista-fotos" id="lista-fotos"></ul>
+          </div>
+
+          <div class="acoes-formulario">
+            <button type="submit" id="botao-enviar" class="botao botao--primario" disabled aria-describedby="dica-envio">
+              Enviar chamado
+            </button>
+            <p class="ajuda" id="dica-envio">O botão é liberado quando todos os campos obrigatórios estiverem preenchidos.</p>
+          </div>
+        </form>
+      </section>
+
+      <aside class="cartao cartao--destaque" aria-labelledby="titulo-dicas">
+        <h2 id="titulo-dicas">Uma boa descrição faz a diferença</h2>
+        <ul class="lista-dicas">
+          <li>Seja específico no título.</li>
+          <li>Identifique o computador exatamente como está na etiqueta.</li>
+          <li>Diga o que você estava fazendo quando o problema apareceu.</li>
+          <li>Confira a lista antes: o problema pode já ter sido registrado.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="/scripts/nova-demanda.js"></script>
+</body>
+</html>
